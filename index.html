@@ -173,6 +173,7 @@ function plant(){
  const s=show('<div class="big" id="m">🌙</div><h1>Egypt to Colorado</h1><div class="card" id="w">My night is your morning. Slide to send my hug across the world.</div><input type="range" value="0" aria-label="Send a hug">');
  const r=s.querySelector('input');let done;
  r.oninput=()=>{$('#m').textContent=r.value<50?'🌙':'☀️';burst(r.value/100*W,H*.8,2,['🤗','💜']);if(r.value==100&&!done){done=1;$('#w').textContent='Hug delivered. I wish I was there with you for the New Year. You still make my whole day.';btn('Celebrate 🎆',year)}}}
+function sky(){garden=false;flowers=[];
 function year(){
  const s=show('<h1>Happy New Year 2027!</h1><p class="cd"></p><div style="height:190px"></div><h1>¡Feliz Año Nuevo!</h1>');tick();party(16);
  setTimeout(()=>{if(s.isConnected)spell(s.children[2].getBoundingClientRect().top)},900);

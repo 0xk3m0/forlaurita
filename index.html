@@ -47,7 +47,7 @@ input:not([type]){font:700 1.1rem Quicksand,sans-serif;width:100%;box-sizing:bor
 </style>
 </head>
 <body>
-<canvas id="c"></canvas><div id="app"></div><button id="mute" hidden>🔊</button>
+<canvas id="c"></canvas><div id="app"></div><button id="mute" hidden>🔊</button><audio id="bgMusic" src="song.mp3" loop></audio>
 <script>
 const $=s=>document.querySelector(s),c=$('#c'),x=c.getContext('2d'),app=$('#app');
 let W,H,S=[],P=[],garden=false,px=-999,py=-999,planted=0,onPlant;
@@ -73,13 +73,21 @@ requestAnimationFrame(draw);
 addEventListener('pointermove',e=>{px=e.clientX;py=e.clientY});
 addEventListener('pointerdown',e=>{px=e.clientX;py=e.clientY;burst(px,py,6);if(garden&&e.target.tagName!='BUTTON'){flowers.push({x:px,y:Math.max(py,90),g:0,c:['#b98cff','#ff9fd6','#e2f6ff','#8e5cf7'][planted%4]});planted++;onPlant()}});
 
-// original music made in the browser
-let A,out,step=0,on=true;
-function note(f,d,v,type='triangle'){const o=A.createOscillator(),g=A.createGain(),n=A.currentTime;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,n);g.gain.exponentialRampToValueAtTime(.001,n+d);o.connect(g).connect(out);o.start(n);o.stop(n+d)}
-function music(){if(A)return;try{A=new(window.AudioContext||window.webkitAudioContext)();out=A.createGain();out.connect(A.destination);$('#mute').hidden=false;
- const ch=[[220,262,330],[175,220,262],[262,330,392],[196,247,294]],arp=[0,1,2,1,2,0,1,2];
- setInterval(()=>{const k=ch[(step>>3)%4],i=step%8;note(k[arp[i]]*2,.5,.09);if(i==0)k.forEach(f=>note(f,2,.04,'sine'));if(i==0||i==3||i==4)note(60,.18,.3,'sine');if(i%2)note(6000,.03,.008,'square');step++},300)}catch(e){}}
-$('#mute').onclick=e=>{on=!on;out.gain.value=on?1:0;e.target.textContent=on?'🔊':'🔇'};
+// Background music
+const bgMusic = $('#bgMusic');
+let on = true;
+
+function music() {
+    bgMusic.volume = 0.4;
+    bgMusic.play();
+    $('#mute').hidden = false;
+}
+
+$('#mute').onclick = e => {
+    on = !on;
+    bgMusic.muted = !on;
+    e.target.textContent = on ? '🔊' : '🔇';
+};
 
 function melt(el,text){el.setAttribute('aria-label',text);let i=0;el.innerHTML=text.split(' ').map(w=>'<span class="w" aria-hidden="true">'+Array.from(w).map(l=>`<i style="animation-delay:${i++*.04}s">${l}</i>`).join('')+'</span>').join(' ')}
 function show(h){S=[];app.innerHTML='<div class="s">'+h+'</div>';app.querySelectorAll('h1').forEach(e=>melt(e,e.textContent));return app.firstChild}

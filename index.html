@@ -157,10 +157,38 @@ function boba(){
 function certificate(){
  show('<div class="card"><div class="big">🏆</div><h1>Certificate of Sassiness</h1><p>Proudly awarded to <b>Laurita</b>, champion boba catcher and sworn enemy of warm drinks.</p></div>');party(5);
  btn('To the garden 🌷',plant)}
+
 function plant(){
- show('<h1>Plant your garden</h1><p id="n">Each flower holds a wish for your 2027. Tap anywhere to grow all 8.</p><div id="wish"></div>');garden=true;
- const wishes=['May you feel confident in your own skin.','May your laugh come easily.','May you be proud of how far you’ve come.','May your days have great music.','May you be gentle with yourself.','May your dreams get closer.','May people treat you as kindly as you deserve.','May you always know you are special.'];
- onPlant=()=>{if(planted<=8){$('#wish').innerHTML='<div class="card"></div>';melt($('#wish .card'),wishes[planted-1])}if(planted<8)$('#n').textContent=8-planted+' more to go 🌸';if(planted==8){$('#n').textContent='Eight wishes, all yours.';btn('One more thing',sky)}}}
+ show('<h1>A little garden of wishes</h1><p id="n">Eight little flowers, each carrying a wish I hope 2027 brings your way. Tap anywhere and let them bloom. 🌸</p><div id="wish"></div>');garden=true;
+
+ const wishes=[
+  'May you see yourself through kinder eyes, and realize just how beautiful you truly are.',
+  'May your days be filled with little moments that make you smile for no reason.',
+  'May you find the courage to chase every dream your heart holds.',
+  'May you always have a reason to laugh until your cheeks hurt.',
+  'May you never feel like you have to be perfect to be worthy of love.',
+  'May this year bring you places, people, and memories that make your heart feel at home.',
+  'May you receive the same kindness, warmth, and love that you so effortlessly give to others.',
+  'And above all, may 2027 be a year that reminds you how wonderful it is to be you.'
+ ];
+
+ onPlant=()=>{
+  if(planted<=8){
+   $('#wish').innerHTML='<div class="card"></div>';
+   melt($('#wish .card'),wishes[planted-1]);
+  }
+
+  if(planted<8){
+   $('#n').textContent=8-planted+' more to go 🌸';
+  }
+
+  if(planted==8){
+   $('#n').textContent='Eight little wishes, just for you. I hope every single one finds its way to you. 💜';
+   btn('One more thing',sky);
+  }
+ };
+}
+
 function sky(){garden=false;flowers=[];
  const s=show('<div class="big" id="m">🌙</div><h1>Egypt to Colorado</h1><div class="card" id="w">My night is your morning. Slide to send my hug across the world.</div><input type="range" value="0" aria-label="Send a hug">');
  const r=s.querySelector('input');let done;
